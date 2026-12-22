@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" role="img" aria-label="Files move both ways between your Mac, a Readora folder in your iCloud Drive, and your iPhone">
+<style>
+text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#e8eaf0}
+.t{font-size:19px;font-weight:600}.s{font-size:14px;fill:#969ead}.m{font:14px ui-monospace,Menlo,Consolas,monospace}
+.w{stroke:#a5b4fc;stroke-opacity:.35;stroke-width:2;stroke-dasharray:2 9;stroke-linecap:round;fill:none}
+.d{fill:#1b2029;stroke:#fff;stroke-opacity:.14}.c rect{fill:#272e39;stroke:#a5b4fc;stroke-opacity:.6}.c text{font:12px ui-monospace,Menlo,Consolas,monospace}
+.c{opacity:0;animation:9s cubic-bezier(.45,0,.55,1) infinite}
+.a{animation-name:a}.b{animation-name:b;animation-delay:2.1s}.e{animation-name:e;animation-delay:4.4s}.f{animation-name:f;animation-delay:6.5s}
+.r{animation:r 9s infinite}.r2{animation-delay:2.1s}.r3{animation-delay:4.4s}
+@keyframes a{0%{opacity:0;transform:translate(232px,150px)}4%{opacity:1}18%{opacity:1}22%,to{opacity:0;transform:translate(372px,150px)}}
+@keyframes b{0%{opacity:0;transform:translate(628px,150px)}4%{opacity:1}18%{opacity:1}22%,to{opacity:0;transform:translate(768px,150px)}}
+@keyframes e{0%{opacity:0;transform:translate(768px,212px)}4%{opacity:1}18%{opacity:1}22%,to{opacity:0;transform:translate(628px,212px)}}
+@keyframes f{0%{opacity:0;transform:translate(372px,212px)}4%{opacity:1}18%{opacity:1}22%,to{opacity:0;transform:translate(232px,212px)}}
+@keyframes r{0%,16%{fill:#e8eaf0}20%,30%{fill:#a5b4fc}40%,to{fill:#e8eaf0}}
+@media (prefers-reduced-motion:reduce){.c,.r{animation:none}}
+</style>
+<rect width="1000" height="380" rx="26" fill="#090a0d"/>
+<path class="w" d="M236 162H372M628 162H764M764 224H628M372 224H236"/>
+<g><rect class="d" x="50" y="118" width="180" height="118" rx="12"/><circle cx="66" cy="133" r="3.5" fill="#ff5f57"/><circle cx="78" cy="133" r="3.5" fill="#febc2e"/><circle cx="90" cy="133" r="3.5" fill="#28c840"/>
+<rect x="64" y="150" width="34" height="50" rx="4" fill="#24524a"/><rect x="106" y="150" width="34" height="50" rx="4" fill="#b5472f"/><rect x="148" y="150" width="34" height="50" rx="4" fill="#0f2a43"/><rect x="64" y="212" width="118" height="6" rx="3" fill="#272e39"/><path d="M28 240h224l-10 12H38z" fill="#272e39"/>
+<text class="t" x="140" y="292" text-anchor="middle">Mac</text><text class="s" x="140" y="316" text-anchor="middle">read, write, organise</text></g>
+<g><path class="d" d="M380 92q0-14 14-14h62q8 0 13 7l8 11h129q14 0 14 14v142q0 14-14 14H394q-14 0-14-14z"/>
+<text class="m" x="404" y="132">Readora/</text><text class="m r" x="424" y="160">Books/…/original.pdf</text><text class="m r r3" x="424" y="186">Highlights/*.json</text><text class="m r r2" x="424" y="212">Journal/2026-12-22.md</text><text class="m r" x="424" y="238">Notes/*.md</text>
+<text class="t" x="500" y="292" text-anchor="middle">A folder in your iCloud Drive</text><text class="s" x="500" y="316" text-anchor="middle">plain files you can open without Readora</text></g>
+<g><rect class="d" x="806" y="72" width="98" height="188" rx="20"/><rect x="838" y="82" width="34" height="8" rx="4" fill="#090a0d"/><rect x="820" y="106" width="70" height="6" rx="3" fill="#969ead"/><rect x="820" y="120" width="58" height="6" rx="3" fill="#60a5fa"/><rect x="820" y="134" width="66" height="6" rx="3" fill="#969ead"/><rect x="820" y="148" width="44" height="6" rx="3" fill="#969ead"/><rect x="826" y="228" width="58" height="18" rx="9" fill="#272e39"/><circle cx="840" cy="237" r="4" fill="#facc15"/><circle cx="855" cy="237" r="4" fill="#60a5fa"/><circle cx="870" cy="237" r="4" fill="#c084fc"/>
+<text class="t" x="855" y="292" text-anchor="middle">iPhone</text><text class="s" x="855" y="316" text-anchor="middle">read, highlight, capture</text></g>
+<g class="c a"><rect x="-44" width="88" height="24" rx="12"/><text y="16" text-anchor="middle">note.md</text></g>
+<g class="c b"><rect x="-44" width="88" height="24" rx="12"/><text y="16" text-anchor="middle">note.md</text></g>
+<g class="c e"><rect x="-44" width="88" height="24" rx="12"/><text y="16" text-anchor="middle">quote.json</text></g>
+<g class="c f"><rect x="-44" width="88" height="24" rx="12"/><text y="16" text-anchor="middle">quote.json</text></g>
+</svg>
