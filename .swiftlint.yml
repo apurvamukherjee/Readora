@@ -1,0 +1,9 @@
+included: [App, Shared, Features, Platforms, Tests]
+line_length: 160
+file_length: 450
+type_body_length: 350
+cyclomatic_complexity: 15
+nesting: { type_level: 2 }
+identifier_name: { min_length: 1 }
+disabled_rules:
+  - optional_data_string_conversion # String(decoding:) is used where lossy text is fine

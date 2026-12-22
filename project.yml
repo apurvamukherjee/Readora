@@ -1,46 +1,50 @@
 name: Readora
 options:
   bundleIdPrefix: app.readora
-  deploymentTarget: { macOS: "15.0", iOS: "18.0" }
+  deploymentTarget: { macOS: "26.0", iOS: "26.0" }
+packages:
+  swift-markdown: { url: https://github.com/swiftlang/swift-markdown, exactVersion: 0.9.0 }
 settings:
   base:
     SWIFT_VERSION: "6.0"
     SWIFT_STRICT_CONCURRENCY: complete
     GENERATE_INFOPLIST_FILE: YES
-    MARKETING_VERSION: "0.0.1"
+    MARKETING_VERSION: "1.0.0"
     CURRENT_PROJECT_VERSION: "1"
 targets:
-  Readora-macOS:
+  Readora:
     type: application
-    platform: macOS
-    sources: [App, Prototype]
+    platform: auto
+    supportedDestinations: [macOS, iOS]
+    sources: [App, Shared, Features, Platforms, Prototype, Resources]
+    dependencies:
+      - { package: swift-markdown, product: Markdown }
     entitlements:
-      path: App/Readora-macOS.entitlements
+      path: App/Readora.entitlements
       properties:
         com.apple.security.app-sandbox: true
         com.apple.security.files.user-selected.read-write: true
         com.apple.security.files.bookmarks.app-scope: true
+        com.apple.security.network.client: true
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.readora.mac
-        PRODUCT_NAME: Readora
-  Readora-iOS:
-    type: application
-    platform: iOS
-    sources: [App, Prototype]
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.readora.ios
-        PRODUCT_NAME: Readora
+        PRODUCT_BUNDLE_IDENTIFIER: app.readora
+        CODE_SIGN_ENTITLEMENTS: ""
+        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": App/Readora.entitlements
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.books
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        INFOPLIST_KEY_UIFileSharingEnabled: YES
+        INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace: YES
         TARGETED_DEVICE_FAMILY: "1"
-  SyncTests:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  ReadoraTests:
     type: bundle.unit-test
     platform: macOS
-    sources: [Tests/SyncTests, Prototype/CoordinatedFiles.swift]
+    sources: [Tests, Shared]
+    dependencies:
+      - { package: swift-markdown, product: Markdown }
 schemes:
-  Readora-macOS:
-    build: { targets: { Readora-macOS: all } }
-    test: { targets: [SyncTests] }
-  Readora-iOS:
-    build: { targets: { Readora-iOS: all } }
+  Readora:
+    build: { targets: { Readora: all } }
+    test: { targets: [ReadoraTests] }

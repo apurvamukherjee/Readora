@@ -1,3 +1,4 @@
+#if DEBUG
 import SwiftUI
 import UniformTypeIdentifiers
 
@@ -145,3 +146,4 @@ struct SyncPrototypeView: View {
         }
     }
 }
+#endif
