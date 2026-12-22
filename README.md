@@ -1,14 +1,13 @@
-<img align="right" src="docs/media/logo.svg" width="132" alt="Readora logo, by Apurva">
-
-# Readora
-
-**Your personal world of reading.**
+<h1>
+  <img align="right" src="docs/media/logo.svg" width="132" alt="Readora logo, by Apurva">
+  <br>Readora<br>
+  <sub>Your personal world of reading.</sub>
+  <br clear="right">
+</h1>
 
 A private library for Mac and iPhone. Read PDFs and Markdown, keep what you highlight, and write notes, a journal and your own books. Everything stays in plain files that you own.
 
 [**Download for Mac**](https://github.com/apurvamukherjee/Readora/releases/latest) · [Build for iPhone](#build-from-source) · [Documentation](#documentation)
-
-<br clear="right">
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/tour-still.webp">
@@ -21,7 +20,7 @@ A private library for Mac and iPhone. Read PDFs and Markdown, keep what you high
 
 While you read, a single control floats over the page and turns pages. Select some text and it becomes the highlighter: five colours, a note, copy, or ask Claude.
 
-It is Apple's own Liquid Glass, used only for controls. The page underneath is never tinted, blurred or covered.
+It is Apple's own Liquid Glass, used only for controls that float. Pages, notes and lists stay solid, so text is easy to read.
 
 PDFs are never modified. Highlights are saved beside them.
 
