@@ -21,7 +21,7 @@ extension View {
         #endif
     }
 
-    func prominentGlass() -> some View { modifier(ProminentGlass()) }
+    func prominentGlass() -> some View { buttonStyle(ProminentGlass()) }
 
     func inlineTitle() -> some View {
         #if os(iOS)
@@ -52,10 +52,14 @@ extension View {
 }
 
 /// The accent is light, so its label has to be dark. Inactive windows drop the tint, so there it goes back to light.
-private struct ProminentGlass: ViewModifier {
+/// The colour goes on the label itself because macOS ignores one set outside the button.
+private struct ProminentGlass: PrimitiveButtonStyle {
     @Environment(\.appearsActive) private var isActive
 
-    func body(content: Content) -> some View {
-        content.buttonStyle(.glassProminent).foregroundStyle(isActive ? Theme.obsidian : Theme.text)
+    func makeBody(configuration: Configuration) -> some View {
+        Button(role: configuration.role, action: configuration.trigger) {
+            configuration.label.foregroundStyle(isActive ? Theme.obsidian : Theme.text)
+        }
+        .buttonStyle(.glassProminent)
     }
 }
