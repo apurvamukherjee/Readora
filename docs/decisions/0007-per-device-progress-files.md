@@ -1,6 +1,6 @@
 # 0007. Reading progress in per-device files
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-10
 
 ## Context
@@ -18,7 +18,7 @@ Each device writes its own progress file: `Books/<uuid>/progress-<deviceID>.json
 - A few small extra files per book. Files from retired devices can be pruned after a period.
 - Clocks must be roughly correct across devices. Device clocks are network-synced, so this is acceptable.
 
-## Docs to update if accepted
+## Docs updated
 
 - [Storage and sync](../architecture/storage-and-sync.md)
 - [Reader](../features/reader.md)

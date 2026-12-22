@@ -33,7 +33,7 @@ Original PDF files are never modified destructively. See [Storage and sync](../a
 
 ## Markdown reader
 
-Parsed with swift-markdown. Supports:
+Parsed with swift-markdown and shown as HTML in a web view with page scripts turned off ([ADR-0010](../decisions/0010-markdown-html-webview.md)). Supports:
 
 - Headings.
 - Paragraphs.
@@ -49,8 +49,6 @@ Parsed with swift-markdown. Supports:
 - Automatic table of contents.
 
 Markdown is rendered as beautifully formatted reading content, never shown as raw source text.
-
-> **Open proposal:** [ADR-0010](../decisions/0010-markdown-html-webview.md) would render Markdown as HTML in a `WKWebView` styled with CSS, instead of a native SwiftUI renderer.
 
 ## Reading preferences
 
@@ -89,8 +87,6 @@ Saved combinations of the preferences above. Suggested:
 - Reading timer.
 - Estimated completion time.
 - Text-to-speech (AVFoundation).
-
-> **Open proposal:** [ADR-0007](../decisions/0007-per-device-progress-files.md) would store reading progress in one file per device.
 
 ## Related
 

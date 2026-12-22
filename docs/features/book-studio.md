@@ -48,9 +48,7 @@ Markdown is the initial portable content format ([ADR-0004](../decisions/0004-ma
 
 The document format is versioned so future editor improvements do not break older books.
 
-> **Open proposals:**
-> - [ADR-0011](../decisions/0011-unified-document-type.md): chapters, notes and journal entries share one document type and one editor.
-> - [ADR-0012](../decisions/0012-mvp-simplifications.md): a plain `TextEditor` for the MVP; rich editing, typewriter and outline modes later.
+Stored as `Books/<uuid>/chapters/<uuid>.md`, in the document format shared by notes, journal entries and chapters ([ADR-0011](../decisions/0011-unified-document-type.md)).
 
 ## Related
 

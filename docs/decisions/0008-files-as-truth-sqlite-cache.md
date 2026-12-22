@@ -1,6 +1,6 @@
 # 0008. Files in memory for the MVP; one SQLite cache later, no SwiftData
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-10
 
 ## Context
@@ -21,7 +21,7 @@ The spec has three stores: the files (source of truth), SwiftData (local databas
 - Apple's system SQLite is expected to include FTS5. **Verify on both platforms before relying on it.**
 - Using SQLite directly means writing SQL, or adding a wrapper such as GRDB. Adding GRDB needs its bundle cost stated and the alternative of writing the SQL directly considered.
 
-## Docs to update if accepted
+## Docs updated
 
 - [Architecture overview — stack](../architecture/overview.md#technology-stack)
 - [Storage and sync — local persistence](../architecture/storage-and-sync.md#local-persistence)

@@ -13,7 +13,9 @@ Users bring their own API keys and pay their AI provider directly. Readora does 
 
 ## Providers
 
-Initial:
+The MVP ships the Claude adapter only, behind the `AIProvider` protocol, with no router or cost tracking ([ADR-0012](../decisions/0012-mvp-simplifications.md)).
+
+Planned:
 
 1. Anthropic Claude API.
 2. OpenAI API.
@@ -66,8 +68,6 @@ A provider abstraction, with one adapter per provider:
 | `AIUsageTracker` | Records usage and estimated cost |
 
 AI providers stay independent of individual features ([architectural rules](../architecture/overview.md#architectural-rules)).
-
-> **Open proposal:** [ADR-0012](../decisions/0012-mvp-simplifications.md) would ship one provider first, without the router or cost tracking.
 
 ## AI features
 

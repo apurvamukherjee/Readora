@@ -27,7 +27,7 @@
 - iPhone quick capture.
 - Share Sheet integration.
 
-> **Open proposal:** [ADR-0011](../decisions/0011-unified-document-type.md) would make notes, journal entries and chapters one document type, so converting a note into a chapter becomes a move rather than a conversion.
+Stored as `Notes/<uuid>.md`, in the document format shared by notes, journal entries and chapters ([ADR-0011](../decisions/0011-unified-document-type.md)).
 
 ## Related
 

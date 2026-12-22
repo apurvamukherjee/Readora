@@ -34,7 +34,7 @@ Future:
 - Move to library.
 - Convert text into a personal note.
 
-> **Open proposal:** [ADR-0012](../decisions/0012-mvp-simplifications.md) would treat the inbox as the library's Unread status plus a tag rather than a separate module, until web and OCR sources arrive.
+Until web and OCR sources arrive, the inbox is the library's Unread status ([ADR-0012](../decisions/0012-mvp-simplifications.md)).
 
 ## Related
 

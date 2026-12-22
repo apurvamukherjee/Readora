@@ -3,12 +3,6 @@
 How Readora stores the library as files and keeps it in sync between Mac and iPhone. This is the most critical subsystem.
 
 > **Status:** this design is unproven until the [Phase 0 sync prototype](../engineering/sync-prototype.md) runs on real devices. Update this document with its results.
->
-> **Open proposals that change this document:**
-> - [ADR-0006](../decisions/0006-one-file-per-entity.md): drop `library.json` and `collections.json`; one file per entity.
-> - [ADR-0007](../decisions/0007-per-device-progress-files.md): reading progress in per-device files.
-> - [ADR-0008](../decisions/0008-files-as-truth-sqlite-cache.md): no SwiftData in the MVP; files in memory, SQLite cache later.
-> - [ADR-0013](../decisions/0013-minimal-sync-engine.md): iCloud Drive handles transfer; the sync engine only rescans, coordinates and surfaces conflicts.
 
 ## Strategy
 
@@ -20,29 +14,14 @@ No CloudKit database, Readora cloud backend or Readora account is needed for the
 
 ```
 Readora/
-│
-├── Library/
-│   ├── library.json
-│   └── collections.json
-│
-├── Books/
-│   ├── book-uuid-001/
-│   │   ├── manifest.json
-│   │   ├── original.pdf
-│   │   └── content/
-│   │
-│   └── book-uuid-002/
-│       ├── manifest.json
-│       └── chapters/
-│
-├── Journal/
-│   └── 2026/
-│
-├── Notes/
-├── Highlights/
-├── Attachments/
-├── Covers/
-└── Metadata/
+├── Books/<uuid>/
+│   ├── manifest.json            title, status, tags, collections, chapter order
+│   ├── original.pdf|md|txt      imported file, never changed
+│   ├── progress-<device>.json   one per device; the newest wins
+│   └── chapters/<uuid>.md       books written in Readora
+├── Highlights/<book uuid>.json  highlights and bookmarks
+├── Journal/<year>/<yyyy-mm-dd>.md
+└── Notes/<uuid>.md
 ```
 
 ## File format rules
@@ -53,15 +32,16 @@ Readora/
 - A stable UUID for every entity.
 - An explicit format version in every document.
 - Modification timestamps.
+- Text documents keep their metadata in front matter; keys Readora does not know are preserved.
 - Atomic file writes.
 - File coordination.
 - Local caching.
 
 ## Local persistence
 
-SwiftData maintains the local database and index. The portable content stays in the file-based library.
+Files are the source of truth. On launch Readora scans the folder and holds the library in memory. There is no database. PDF covers are cached outside the library and can always be drawn again.
 
-**The local database must be rebuildable from the library files.** It is a cache, never the source of truth.
+A file that can't be read, or that a newer version of Readora wrote, is reported in Settings and never rewritten.
 
 ## Folder authorization
 
@@ -79,31 +59,19 @@ The same Readora folder must be authorized on the second device.
 
 ## Sync engine
 
-A dedicated `SyncService`. Responsibilities:
+iCloud Drive moves the files ([ADR-0013](../decisions/0013-minimal-sync-engine.md)). `LibraryDisk` and `LibraryStore` do the rest:
 
-- Detect local changes.
-- Detect changes synced from other devices.
-- Track pending uploads and downloads.
-- Coordinate file access.
-- Avoid partially written files.
-- Detect conflicts.
-- Recover interrupted operations.
-- Reconcile renamed and deleted files.
-- Rebuild indexes when needed.
+- Rescan on launch, on return to the foreground, on pull-to-refresh, and when the system reports a change to the folder.
+- Coordinate every read and write, and write atomically.
+- Re-read a manifest or annotation file inside the same coordinated write that changes it, so an edit never starts from a stale copy.
+- Request missing metadata files from iCloud and show how many are still downloading.
 
 ## Conflict handling
 
-Every editable document carries:
+- **iCloud's own conflicts** (`name 2.md`, or `NSFileVersion` conflict versions) are listed in Settings. The user compares both and keeps one, or combines two documents.
+- **A file that changed while it was open here:** the editor remembers the text it started from. If the file differs when saving, the other version is kept beside it as `<name> conflict-<time>.md` and listed the same way.
 
-- Document UUID.
-- Revision number.
-- Last modification date.
-- Device identifier.
-- Content checksum.
-
-If two devices edit the same document before syncing, Readora must detect the conflict instead of silently overwriting either version.
-
-At first, keep both versions and let the user choose or merge.
+There are no revision numbers or checksums unless the prototype shows iCloud overwriting silently.
 
 ## Offline behaviour
 

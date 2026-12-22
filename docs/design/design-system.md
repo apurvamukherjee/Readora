@@ -43,11 +43,12 @@ Highlight colours are defined in [Highlights](../features/highlights.md#highligh
 
 ## Glass materials
 
-Use native SwiftUI materials:
+Use the system's Liquid Glass: standard toolbars, sidebars, tab bars and sheets get it automatically. Custom floating controls use `glassEffect` inside a `GlassEffectContainer`.
 
-- `.ultraThinMaterial`
-- `.thinMaterial`
-- `.regularMaterial`
+- Glass is for controls that float above content, never for the content itself.
+- Use the regular variant. Don't stack glass on glass.
+- Over a light reading theme the controls switch to dark symbols and a deeper accent (`#3F51B5`).
+- Labels on accent-filled buttons are dark, because the accent is light.
 
 Use glass for:
 
@@ -71,8 +72,6 @@ Avoid heavy transparency over long-form reading and writing content.
 - Accessible contrast.
 - Respect Reduce Motion.
 - Dark is the default; support a light appearance eventually.
-
-> **Open proposal:** [ADR-0012](../decisions/0012-mvp-simplifications.md) would start with colour and font tokens only and add shared components as screens need them.
 
 ## Related
 

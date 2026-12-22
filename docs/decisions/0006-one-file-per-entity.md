@@ -1,6 +1,6 @@
 # 0006. One file per entity; no shared library index files
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-10
 
 ## Context
@@ -19,7 +19,7 @@ The [planned folder structure](../architecture/storage-and-sync.md#library-folde
 - Launch needs a folder scan. Manifests are small, but on iOS a manifest not yet downloaded must be fetched before it can be read.
 - Renaming a collection means updating every manifest that names it. Acceptable for a personal library. Alternatively, collections can use one file each, `Collections/<uuid>.json`, holding member book IDs.
 
-## Docs to update if accepted
+## Docs updated
 
 - [Storage and sync — folder structure](../architecture/storage-and-sync.md#library-folder-structure)
 - [Library](../features/library.md)

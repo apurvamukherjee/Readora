@@ -42,8 +42,6 @@ The first usable version is intentionally smaller than the complete vision. **Th
 - Semantic search.
 - Advanced reading analytics.
 
-> **Open proposal:** [ADR-0012](../decisions/0012-mvp-simplifications.md) would cut the MVP further: plain editor, no Inbox module, one AI provider, tokens-only design system.
-
 ## Non-goals for the initial release
 
 Avoid these until the core product works reliably:

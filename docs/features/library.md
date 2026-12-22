@@ -48,8 +48,6 @@ Collections defined by a rule rather than by hand. Examples:
 - Finished books.
 - Books not opened recently.
 
-> **Open proposal:** [ADR-0006](../decisions/0006-one-file-per-entity.md) would store a book's collections and tags in its own `manifest.json` rather than in a shared `collections.json`.
-
 ## Related
 
 - [Storage and sync](../architecture/storage-and-sync.md): where books and metadata live on disk.

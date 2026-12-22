@@ -24,7 +24,7 @@ Entries use Markdown or another portable text format ([ADR-0004](../decisions/00
 
 Mood and energy tracking stay optional.
 
-> **Open proposal:** [ADR-0011](../decisions/0011-unified-document-type.md) would make a journal entry a note named by its date.
+Stored as `Journal/<year>/<yyyy-mm-dd>.md`, in the document format shared by notes, journal entries and chapters ([ADR-0011](../decisions/0011-unified-document-type.md)).
 
 ## Related
 

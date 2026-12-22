@@ -27,11 +27,11 @@ Each record captures one significant decision: its context, the choice, and its 
 | [0003](0003-byok-ai.md) | Bring-your-own-key AI | Accepted |
 | [0004](0004-markdown-portable-format.md) | Markdown as the portable content format | Accepted |
 | [0005](0005-validate-sync-in-phase-0.md) | Validate iCloud folder sync in Phase 0 | Accepted |
-| [0006](0006-one-file-per-entity.md) | One file per entity; no shared library index files | Proposed |
-| [0007](0007-per-device-progress-files.md) | Reading progress in per-device files | Proposed |
-| [0008](0008-files-as-truth-sqlite-cache.md) | Files in memory for the MVP; one SQLite cache later, no SwiftData | Proposed |
-| [0009](0009-single-multiplatform-target.md) | One multiplatform Xcode target | Proposed |
-| [0010](0010-markdown-html-webview.md) | Render Markdown as HTML in WKWebView | Proposed |
-| [0011](0011-unified-document-type.md) | Notes, journal entries and chapters share one document type | Proposed |
-| [0012](0012-mvp-simplifications.md) | MVP simplifications: editor, inbox, AI, design system | Proposed |
-| [0013](0013-minimal-sync-engine.md) | iCloud Drive handles transfer; minimal sync engine | Proposed |
+| [0006](0006-one-file-per-entity.md) | One file per entity; no shared library index files | Accepted |
+| [0007](0007-per-device-progress-files.md) | Reading progress in per-device files | Accepted |
+| [0008](0008-files-as-truth-sqlite-cache.md) | Files in memory for the MVP; one SQLite cache later, no SwiftData | Accepted |
+| [0009](0009-single-multiplatform-target.md) | One multiplatform Xcode target | Accepted |
+| [0010](0010-markdown-html-webview.md) | Render Markdown as HTML in WKWebView | Accepted |
+| [0011](0011-unified-document-type.md) | Notes, journal entries and chapters share one document type | Accepted |
+| [0012](0012-mvp-simplifications.md) | MVP simplifications: editor, inbox, AI, design system | Accepted |
+| [0013](0013-minimal-sync-engine.md) | iCloud Drive handles transfer; minimal sync engine | Accepted |

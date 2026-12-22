@@ -2,6 +2,8 @@
 
 Every major subsystem has tests. Framework: XCTest.
 
+`Tests/` is compiled together with `Shared/`, so tests run without launching the app: `xcodegen generate`, then `xcodebuild -scheme Readora -destination platform=macOS test`.
+
 ## Unit tests
 
 - Models.

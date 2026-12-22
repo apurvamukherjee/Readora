@@ -1,6 +1,6 @@
 # 0013. iCloud Drive handles transfer; minimal sync engine
 
-- **Status:** Proposed, depends on [sync prototype](../engineering/sync-prototype.md) test 5
+- **Status:** Accepted, pending the [sync prototype](../engineering/sync-prototype.md) (test 5)
 - **Date:** 2026-12-10
 
 ## Context
@@ -24,7 +24,7 @@ No revision numbers, checksums or upload queue unless the prototype shows iCloud
 - Together with [ADR-0006](0006-one-file-per-entity.md) and [ADR-0007](0007-per-device-progress-files.md), conflicts are rare and affect one document at a time.
 - If test 5 shows a silent overwrite, this record is rejected and the revision and checksum design comes back.
 
-## Docs to update if accepted
+## Docs updated
 
 - [Storage and sync — sync engine and conflict handling](../architecture/storage-and-sync.md#sync-engine)
 

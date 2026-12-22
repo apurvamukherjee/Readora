@@ -1,6 +1,6 @@
 # 0009. One multiplatform Xcode target
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-10
 
 ## Context
@@ -17,7 +17,7 @@ Start with one multiplatform target. Platform-specific code lives under `Platfor
 - The folder structure in the [architecture overview](../architecture/overview.md#project-structure) stays the same.
 - If the platforms diverge sharply (for example different extensions or entitlements), split into two targets then. That split is mechanical.
 
-## Docs to update if accepted
+## Docs updated
 
 - [Architecture overview — project structure](../architecture/overview.md#project-structure)
 - [Roadmap — milestone 1](../product/roadmap.md#first-five-engineering-milestones)

@@ -1,6 +1,6 @@
 # 0010. Render Markdown as HTML in WKWebView
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-10
 
 ## Context
@@ -9,7 +9,7 @@ swift-markdown parses Markdown into a syntax tree but does not display it. A nat
 
 ## Decision
 
-Convert Markdown to HTML (swift-markdown's `HTMLFormatter`, or cmark-gfm directly) and display it in a `WKWebView`. Themes and reading preferences become CSS variables.
+Convert Markdown to HTML (swift-markdown's parser with Readora's own `MarkdownRenderer`) and display it in a `WKWebView`. Themes and reading preferences become CSS variables.
 
 ## Consequences
 
@@ -17,9 +17,9 @@ Convert Markdown to HTML (swift-markdown's `HTMLFormatter`, or cmark-gfm directl
 - Themes and typography preferences become a small stylesheet.
 - Markdown highlights are anchored with JavaScript selection ranges, stored as text offsets in the sidecar highlight file.
 - A web view is heavier than native text, which matters for very long documents. Measure it.
-- The swift-markdown dependency costs roughly 1 MB (estimate, not measured). Alternative: cmark-gfm alone. **Confirm that `HTMLFormatter` exists in the current swift-markdown release.**
+- The swift-markdown dependency costs roughly 1 MB (estimate, not measured). Alternative: cmark-gfm alone. Its `HTMLFormatter` is not used: release 0.9.0 does not escape text, so `a < b` breaks the page. `MarkdownRenderer` escapes everything, shows raw HTML as text, and allows only http, https and mailto links.
 
-## Docs to update if accepted
+## Docs updated
 
 - [Reader — Markdown reader](../features/reader.md#markdown-reader)
 - [Architecture overview — stack](../architecture/overview.md#technology-stack)

@@ -6,7 +6,7 @@ A throwaway experiment for Phase 0 ([ADR-0005](../decisions/0005-validate-sync-i
 
 | | |
 |---|---|
-| Status | Not started |
+| Status | Built, not yet run on devices. Debug builds: Settings → iCloud Sync Test. |
 | Needs | Xcode project signed with a Personal Team; one Mac and one iPhone on the same Apple Account with iCloud Drive on |
 | Size | One screen, roughly 150 lines. Deleted afterwards. |
 

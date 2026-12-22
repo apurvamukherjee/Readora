@@ -1,6 +1,6 @@
 # 0011. Notes, journal entries and chapters share one document type
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-10
 
 ## Context
@@ -23,7 +23,7 @@ One document type: a Markdown file with front matter (UUID, format version, titl
 - Turning a note into a chapter means moving the file and adding it to the book's chapter order.
 - Module-specific features (writing streaks, chapter word goals) sit on top of the shared type.
 
-## Docs to update if accepted
+## Docs updated
 
 - [Book Studio](../features/book-studio.md), [Journal](../features/journal.md), [Notes](../features/notes.md)
 - [Storage and sync — folder structure](../architecture/storage-and-sync.md#library-folder-structure)

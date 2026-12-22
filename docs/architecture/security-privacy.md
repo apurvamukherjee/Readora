@@ -15,7 +15,7 @@ Readora must not collect unnecessary user information.
 ## API keys and AI
 
 - Store API keys **only** in Keychain Services.
-- Never store API keys in SwiftData or any database.
+- Never store API keys in a database or in the library folder.
 - Never write keys to plaintext files.
 - Never log secrets.
 - Never upload keys to a Readora server.
@@ -31,9 +31,9 @@ See [Intelligence](../features/intelligence.md) for the AI subsystem.
 
 Implement:
 
-- Manual library export.
+- Manual library export (a zip of the library folder).
 - Portable backup archive.
-- Restore from backup.
+- Restore from an unzipped backup. It adds missing files and never replaces existing ones.
 - Document recovery.
 - Sync conflict recovery.
 - Rebuilding the database and index.

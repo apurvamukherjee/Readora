@@ -6,11 +6,22 @@ Readora is a native macOS and iOS app for reading, writing, journaling and note-
 
 | | |
 |---|---|
-| Status | Planning. No code yet. |
+| Status | MVP built. iCloud sync is unverified until the [device test](docs/engineering/sync-prototype.md) is run. |
 | Spec version | 1.0, December 2026 |
-| Platforms | macOS (primary), iPhone (companion), iPad (planned) |
+| Platforms | macOS 26+ (primary), iPhone on iOS 26+ (companion), iPad (planned) |
 | Stack | Swift, SwiftUI, PDFKit, iCloud Drive files |
 | Price | Free during development, testing and beta |
+
+## Build and run
+
+Needs Xcode 27 and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+
+```sh
+xcodegen generate
+open Readora.xcodeproj
+```
+
+Pick your Personal Team under Signing & Capabilities, then run the `Readora` scheme on My Mac or your iPhone.
 
 ## Documentation map
 

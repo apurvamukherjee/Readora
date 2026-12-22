@@ -1,6 +1,6 @@
 # 0012. MVP simplifications: editor, inbox, AI, design system
 
-- **Status:** Proposed
+- **Status:** Accepted
 - **Date:** 2026-12-10
 
 ## Context
@@ -24,7 +24,7 @@ Cost tracking is left out because provider price tables change often and would d
 - `AIProvider` stays a protocol, so more adapters can be added later without changing features.
 - The editor is plainer than the vision until it is upgraded.
 
-## Docs to update if accepted
+## Docs updated
 
 - [Scope](../product/scope.md), [Book Studio](../features/book-studio.md), [Inbox](../features/inbox.md), [Intelligence](../features/intelligence.md), [Design system](../design/design-system.md)
 
